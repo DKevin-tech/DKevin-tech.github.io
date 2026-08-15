@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kevin Du — Mathematics" />
+  <title>Kevin Du</title>
+
+  <style>
+    :root{
+      --bg:#f7f7f4;
+      --card:#ffffff;
+      --text:#171717;
+      --muted:#6b6b68;
+      --line:#deded8;
+      --accent:#264653;
+      --soft:#ecefeb;
+      --max:980px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:
+        ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      line-height:1.68;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{
+      color:var(--accent);
+      text-decoration:none;
+      text-underline-offset:3px;
+    }
+    a:hover{text-decoration:underline}
+
+    .wrap{
+      width:min(calc(100% - 40px), var(--max));
+      margin:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter:blur(14px);
+      background:color-mix(in srgb, var(--bg) 87%, transparent);
+      border-bottom:1px solid rgba(80,80,70,.12);
+    }
+
+    nav{
+      min-height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      font-family:ui-sans-serif, system-ui, sans-serif;
+      font-size:16px;
+      font-weight:700;
+      letter-spacing:.02em;
+      color:var(--text);
+      white-space:nowrap;
+    }
+
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      font-family:ui-sans-serif, system-ui, sans-serif;
+      font-size:14px;
+    }
+
+    .links a{color:var(--muted)}
+    .links a:hover{color:var(--text); text-decoration:none}
+
+    .hero{
+      padding:92px 0 72px;
+      display:grid;
+      grid-template-columns:1.4fr .8fr;
+      gap:56px;
+      align-items:center;
+    }
+
+    h1{
+      font-size:clamp(52px, 8vw, 92px);
+      line-height:.95;
+      letter-spacing:-.045em;
+      margin:0 0 22px;
+      font-weight:500;
+    }
+
+    .kicker{
+      font-family:ui-sans-serif, system-ui, sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+
+    .lead{
+      font-size:21px;
+      max-width:660px;
+      margin:0 0 28px;
+      color:#2b2b29;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      font-family:ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:42px;
+      padding:0 16px;
+      border:1px solid var(--text);
+      border-radius:999px;
+      color:var(--text);
+      font-size:14px;
+    }
+    .btn:hover{
+      text-decoration:none;
+      background:var(--text);
+      color:white;
+    }
+
+    .portrait{
+      aspect-ratio:4/5;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 72% 25%, rgba(38,70,83,.23), transparent 35%),
+        linear-gradient(145deg,#e7e9e4,#f5f2ec 45%,#dfe7e5);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      min-height:340px;
+    }
+    .portrait span{
+      font-family:ui-sans-serif,system-ui,sans-serif;
+      color:#777;
+      font-size:13px;
+      text-align:center;
+      max-width:170px;
+    }
+
+    section{
+      padding:68px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .section-head{
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:36px;
+      align-items:start;
+    }
+
+    h2{
+      margin:0;
+      font-family:ui-sans-serif, system-ui, sans-serif;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .section-body{
+      font-size:18px;
+      max-width:710px;
+    }
+
+    .section-body p:first-child{margin-top:0}
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:9px;
+      margin-top:22px;
+      font-family:ui-sans-serif,system-ui,sans-serif;
+    }
+    .tag{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.45);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:13px;
+      color:#444;
+    }
+
+    .list{
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    .item{
+      padding:20px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .item:first-child{padding-top:0}
+    .item:last-child{border-bottom:0}
+
+    .item-title{
+      font-size:19px;
+      margin-bottom:5px;
+    }
+    .item-meta{
+      font-family:ui-sans-serif,system-ui,sans-serif;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .paper-links{
+      margin-top:8px;
+      display:flex;
+      gap:14px;
+      font-family:ui-sans-serif,system-ui,sans-serif;
+      font-size:13px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:6px;
+    }
+    .shot{
+      aspect-ratio:4/3;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(38,70,83,.16), transparent 55%),
+        linear-gradient(30deg,#f0ede6,#dfe6e4);
+      overflow:hidden;
+    }
+    .shot img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    footer{
+      padding:40px 0 70px;
+      color:var(--muted);
+      font-family:ui-sans-serif,system-ui,sans-serif;
+      font-size:13px;
+    }
+
+    .foot{
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      border-top:1px solid var(--line);
+      padding-top:28px;
+    }
+
+    @media (max-width:760px){
+      .links{display:none}
+      .hero{
+        grid-template-columns:1fr;
+        padding-top:58px;
+      }
+      .portrait{
+        min-height:260px;
+        max-width:360px;
+      }
+      .section-head{
+        grid-template-columns:1fr;
+        gap:20px;
+      }
+      .gallery{grid-template-columns:1fr 1fr}
+      .foot{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top">Kevin Du</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#papers">Papers</a>
+        <a href="#notes">Notes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="assets/cv.pdf">CV</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="kicker">Mathematics · Algebraic Geometry · Arakelov Geometry</div>
+      <h1>Kevin Du</h1>
+      <p class="lead">
+        I am a mathematics graduate student interested in algebraic geometry,
+        arithmetic geometry and Arakelov geometry.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="assets/cv.pdf">CV</a>
+        <a class="btn" href="#papers">Papers</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="portrait">
+      <span>Replace this block with your portrait or a photograph you like.</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-head">
+      <h2>About</h2>
+      <div class="section-body">
+        <p>
+          My current interests lie broadly in algebraic and arithmetic geometry,
+          especially questions involving heights, equidistribution, positivity,
+          Diophantine geometry and moduli.
+        </p>
+        <p>
+          This site is intended as a quiet place for papers, notes, talks,
+          a curriculum vitae, and occasional photographs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="section-head">
+      <h2>Research</h2>
+      <div class="section-body">
+        <p>Topics I am currently thinking about include:</p>
+        <div class="tags">
+          <span class="tag">Algebraic Geometry</span>
+          <span class="tag">Arakelov Geometry</span>
+          <span class="tag">Diophantine Geometry</span>
+          <span class="tag">Equidistribution</span>
+          <span class="tag">Bogomolov Problems</span>
+          <span class="tag">Orbifold Geometry</span>
+          <span class="tag">Arithmetic Positivity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="section-head">
+      <h2>Papers</h2>
+      <div class="section-body">
+        <ul class="list">
+          <li class="item">
+            <div class="item-title">Paper title</div>
+            <div class="item-meta">Kevin Du · preprint</div>
+            <div class="paper-links">
+              <a href="assets/papers/paper.pdf">PDF</a>
+              <a href="#">arXiv</a>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-title">Another paper or project</div>
+            <div class="item-meta">Work in progress</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="section-head">
+      <h2>Notes & Talks</h2>
+      <div class="section-body">
+        <ul class="list">
+          <li class="item">
+            <div class="item-title">A reading note on arithmetic geometry</div>
+            <div class="item-meta">Notes · 2026</div>
+            <div class="paper-links">
+              <a href="assets/papers/note.pdf">PDF</a>
+            </div>
+          </li>
+          <li class="item">
+            <div class="item-title">Seminar talk title</div>
+            <div class="item-meta">Talk · 2026</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-head">
+      <h2>Gallery</h2>
+      <div class="section-body">
+        <p>
+          A small space for photographs, mathematical images, places, books,
+          or anything else you want to keep here.
+        </p>
+        <div class="gallery">
+          <div class="shot"></div>
+          <div class="shot"></div>
+          <div class="shot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <div class="section-body">
+        <p>
+          Email: <a href="mailto:your-email@example.com">your-email@example.com</a><br>
+          Academic profile: <a href="#">add a link</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© Kevin Du</span>
+    <span>Built as a simple static website.</span>
+  </div>
+</footer>
+</body>
+</html>
